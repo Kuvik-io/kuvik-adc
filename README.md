@@ -4,17 +4,17 @@ Public distribution repository for **Kuvik ADC** (Application Delivery Controlle
 
 This repository holds **user-facing release artifacts** for the workload-cluster operator. Helm charts and container images are published to GitHub Container Registry; the chart, the image archive and their checksums are attached to GitHub Releases for air-gapped installs. Source code lives in private repositories.
 
-## Latest release: v1.1.16
+## Latest release: v1.1.21
 
 | Artifact | Reference |
 |---|---|
-| Container image | `ghcr.io/kuvik-io/kuvik-adc/kuvik-operator:1.1.16` (also `:latest`) — config digest `sha256:906e5b18f48f64f6a91c0aee26a605263edd9925e88f69ce5941deed7206e2a6` |
-| Helm chart (OCI) | `oci://ghcr.io/kuvik-io/kuvik-adc/charts/kuvik-operator:1.1.16` |
-| Chart tarball | [kuvik-operator-1.1.16.tgz](https://github.com/Kuvik-io/kuvik-adc/releases/download/v1.1.16/kuvik-operator-1.1.16.tgz) |
-| Image archive | [kuvik-operator-image-1.1.16.tar.gz](https://github.com/Kuvik-io/kuvik-adc/releases/download/v1.1.16/kuvik-operator-image-1.1.16.tar.gz) |
-| Checksums | [SHA256SUMS](https://github.com/Kuvik-io/kuvik-adc/releases/download/v1.1.16/SHA256SUMS) |
+| Container image | `ghcr.io/kuvik-io/kuvik-adc/kuvik-operator:1.1.21` (also `:latest`) — config digest `sha256:5488a0432392af8492781dbec1b1d236f8094b17f538165d4610442699be3ec7` |
+| Helm chart (OCI) | `oci://ghcr.io/kuvik-io/kuvik-adc/charts/kuvik-operator:1.1.21` |
+| Chart tarball | [kuvik-operator-1.1.21.tgz](https://github.com/Kuvik-io/kuvik-adc/releases/download/v1.1.21/kuvik-operator-1.1.21.tgz) |
+| Image archive | [kuvik-operator-image-1.1.21.tar.gz](https://github.com/Kuvik-io/kuvik-adc/releases/download/v1.1.21/kuvik-operator-image-1.1.21.tar.gz) |
+| Checksums | [SHA256SUMS](https://github.com/Kuvik-io/kuvik-adc/releases/download/v1.1.21/SHA256SUMS) |
 
-Full release notes: [v1.1.16](https://github.com/Kuvik-io/kuvik-adc/releases/tag/v1.1.16). Earlier versions: [all releases](https://github.com/Kuvik-io/kuvik-adc/releases).
+Full release notes: [v1.1.21](https://github.com/Kuvik-io/kuvik-adc/releases/tag/v1.1.21). Earlier versions: [all releases](https://github.com/Kuvik-io/kuvik-adc/releases).
 
 ## What is this?
 
@@ -26,7 +26,7 @@ The operator is published only when it changes, so the latest release here is th
 
 ```bash
 helm upgrade --install kuvik-operator \
-  oci://ghcr.io/kuvik-io/kuvik-adc/charts/kuvik-operator --version 1.1.16 \
+  oci://ghcr.io/kuvik-io/kuvik-adc/charts/kuvik-operator --version 1.1.21 \
   --namespace kuvik-operator-system --create-namespace \
   --set controllerGRPCAddress=<LB-VIP>:19000 \
   --set clusterID=<your-cluster-id> \
@@ -42,14 +42,14 @@ helm upgrade --install kuvik-operator \
 Download the three release assets on a connected machine and verify them before carrying them in:
 
 ```bash
-curl -fLO https://github.com/Kuvik-io/kuvik-adc/releases/download/v1.1.16/kuvik-operator-1.1.16.tgz
-curl -fLO https://github.com/Kuvik-io/kuvik-adc/releases/download/v1.1.16/kuvik-operator-image-1.1.16.tar.gz
-curl -fLO https://github.com/Kuvik-io/kuvik-adc/releases/download/v1.1.16/SHA256SUMS
+curl -fLO https://github.com/Kuvik-io/kuvik-adc/releases/download/v1.1.21/kuvik-operator-1.1.21.tgz
+curl -fLO https://github.com/Kuvik-io/kuvik-adc/releases/download/v1.1.21/kuvik-operator-image-1.1.21.tar.gz
+curl -fLO https://github.com/Kuvik-io/kuvik-adc/releases/download/v1.1.21/SHA256SUMS
 sha256sum -c SHA256SUMS        # both lines must end in OK
-gunzip -k kuvik-operator-image-1.1.16.tar.gz                      # -> kuvik-operator-image-1.1.16.tar
+gunzip -k kuvik-operator-image-1.1.21.tar.gz                      # -> kuvik-operator-image-1.1.21.tar
 ```
 
-The image's identity is its **config digest**, `sha256:906e5b18f48f64f6a91c0aee26a605263edd9925e88f69ce5941deed7206e2a6`. It is the same in every registry the image is copied to; the manifest digest is not.
+The image's identity is its **config digest**, `sha256:5488a0432392af8492781dbec1b1d236f8094b17f538165d4610442699be3ec7`. It is the same in every registry the image is copied to; the manifest digest is not.
 
 ### Path 1 — your own registry (recommended)
 
@@ -57,28 +57,28 @@ The image's identity is its **config digest**, `sha256:906e5b18f48f64f6a91c0aee2
 REG=registry.example.internal/kuvik          # your registry and project
 
 # Image: pick one
-crane push kuvik-operator-image-1.1.16.tar ${REG}/kuvik-operator:1.1.16
-#   or: skopeo copy docker-archive:kuvik-operator-image-1.1.16.tar docker://${REG}/kuvik-operator:1.1.16
-#   or: docker load -i kuvik-operator-image-1.1.16.tar
-#       docker tag ghcr.io/kuvik-io/kuvik-adc/kuvik-operator:1.1.16 ${REG}/kuvik-operator:1.1.16
-#       docker push ${REG}/kuvik-operator:1.1.16
+crane push kuvik-operator-image-1.1.21.tar ${REG}/kuvik-operator:1.1.21
+#   or: skopeo copy docker-archive:kuvik-operator-image-1.1.21.tar docker://${REG}/kuvik-operator:1.1.21
+#   or: docker load -i kuvik-operator-image-1.1.21.tar
+#       docker tag ghcr.io/kuvik-io/kuvik-adc/kuvik-operator:1.1.21 ${REG}/kuvik-operator:1.1.21
+#       docker push ${REG}/kuvik-operator:1.1.21
 
-# Verify: must print 906e5b18f48f64f6a91c0aee26a605263edd9925e88f69ce5941deed7206e2a6
-crane config ${REG}/kuvik-operator:1.1.16 | sha256sum
-#   or: skopeo inspect --raw --config docker://${REG}/kuvik-operator:1.1.16 | sha256sum
+# Verify: must print 5488a0432392af8492781dbec1b1d236f8094b17f538165d4610442699be3ec7
+crane config ${REG}/kuvik-operator:1.1.21 | sha256sum
+#   or: skopeo inspect --raw --config docker://${REG}/kuvik-operator:1.1.21 | sha256sum
 
-# Chart: push it next to the image (or install straight from kuvik-operator-1.1.16.tgz below)
-helm push kuvik-operator-1.1.16.tgz oci://${REG}/charts
+# Chart: push it next to the image (or install straight from kuvik-operator-1.1.21.tgz below)
+helm push kuvik-operator-1.1.21.tgz oci://${REG}/charts
 
 # Registry credentials for the pods, if your registry needs them
 kubectl create namespace kuvik-operator-system
 kubectl -n kuvik-operator-system create secret docker-registry kuvik-regcred \
   --docker-server=<registry host> --docker-username=<user> --docker-password=<password>
 
-helm upgrade --install kuvik-operator oci://${REG}/charts/kuvik-operator --version 1.1.16 \
+helm upgrade --install kuvik-operator oci://${REG}/charts/kuvik-operator --version 1.1.21 \
   --namespace kuvik-operator-system --create-namespace \
   --set image.repository=${REG}/kuvik-operator \
-  --set image.tag=1.1.16 \
+  --set image.tag=1.1.21 \
   --set 'imagePullSecrets[0].name=kuvik-regcred' \
   --set controllerGRPCAddress=<LB-VIP>:19000 \
   --set clusterID=<your-cluster-id> \
@@ -91,12 +91,12 @@ helm upgrade --install kuvik-operator oci://${REG}/charts/kuvik-operator --versi
 
 ### Path 2 — import on every node (no registry)
 
-The chart's default image is `ghcr.io/kuvik-io/kuvik-adc/kuvik-operator:1.1.16` with `imagePullPolicy: IfNotPresent`, and the archive carries exactly that name. Import it on **every node** the operator or its deregister Job can be scheduled on:
+The chart's default image is `ghcr.io/kuvik-io/kuvik-adc/kuvik-operator:1.1.21` with `imagePullPolicy: IfNotPresent`, and the archive carries exactly that name. Import it on **every node** the operator or its deregister Job can be scheduled on:
 
 ```bash
-sudo ctr -n k8s.io images import kuvik-operator-image-1.1.16.tar      # k3s: sudo k3s ctr -n k8s.io images import …
+sudo ctr -n k8s.io images import kuvik-operator-image-1.1.21.tar      # k3s: sudo k3s ctr -n k8s.io images import …
 
-helm upgrade --install kuvik-operator ./kuvik-operator-1.1.16.tgz \
+helm upgrade --install kuvik-operator ./kuvik-operator-1.1.21.tgz \
   --namespace kuvik-operator-system --create-namespace \
   --set controllerGRPCAddress=<LB-VIP>:19000 \
   --set clusterID=<your-cluster-id> \
@@ -112,15 +112,17 @@ A node without the image tries to pull from ghcr.io and stays in `ErrImagePull` 
 The chart skips the `GatewayClass` when the Gateway API CRDs are absent, and the operator then runs in Service-only mode. To use Gateway API, install the upstream CRDs once and re-run the `helm upgrade` above:
 
 ```bash
-kubectl apply -f https://github.com/kubernetes-sigs/gateway-api/releases/download/v1.2.0/standard-install.yaml
+kubectl apply --server-side -f https://github.com/kubernetes-sigs/gateway-api/releases/download/v1.7.0/standard-install.yaml
 ```
+
+The operator is built against Gateway API v1.7. The v1.7.0 standard bundle provides every kind it watches, including `TCPRoute` and `UDPRoute` (in the standard channel since v1.6, served at `v1`). The operator picks the served version of those two kinds once, when it starts: `v1` if the cluster serves it, otherwise `v1alpha2`, so clusters that still have the v1.5.x experimental CRDs keep working. Restart the operator after you install or upgrade the CRDs. The v1.7.0 standard bundle also installs the `safe-upgrades.gateway.networking.k8s.io` ValidatingAdmissionPolicy, which refuses experimental-channel CRDs over standard ones and CRD bundles older than v1.7.0.
 
 ## Upgrading
 
 Upgrade the **Kuvik ADC (the LB cluster) first, then the operator** on each workload cluster:
 
 ```bash
-helm upgrade kuvik-operator oci://ghcr.io/kuvik-io/kuvik-adc/charts/kuvik-operator --version 1.1.16 \
+helm upgrade kuvik-operator oci://ghcr.io/kuvik-io/kuvik-adc/charts/kuvik-operator --version 1.1.21 \
   --namespace kuvik-operator-system --reset-then-reuse-values --wait
 ```
 
