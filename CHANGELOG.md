@@ -1,5 +1,29 @@
 # Kuvik ADC Changelog
 
+## v1.1.21-2 — 2026-12-03
+
+- Image: `ghcr.io/kuvik-io/kuvik-adc/kuvik-operator:1.1.21-2` (config `sha256:9d8b9b6e8c8ebf98376e7df714d7ab8ad243280ad8c41d9405c9d1e549423018`)
+- Chart: `oci://ghcr.io/kuvik-io/kuvik-adc/charts/kuvik-operator:1.1.21-2`
+- Release: https://github.com/Kuvik-io/kuvik-adc/releases/tag/v1.1.21-2
+- LB cluster build: kuvik-lb-cluster commit `0b6d1e262ad0`
+
+#### Behaviour changes
+
+- **Filters set on a `backendRef` apply when the rule has one `backendRef`.** The operator applies `RequestHeaderModifier`, `ResponseHeaderModifier`, `URLRewrite`, `RequestRedirect`, `CORS` and `RequestMirror` on an HTTPRoute rule, and `RequestHeaderModifier` and `ResponseHeaderModifier` on a GRPCRoute rule. On a rule with one `backendRef`, the filters set on that `backendRef` are applied as if they were set on the rule, after the rule's own filters; a filter the API does not allow together in one list of filters is refused when the rule and the `backendRef` would make it one: the same type set on both (except `RequestMirror`, which may repeat), or `RequestRedirect` on one and `URLRewrite` on the other. On a rule with several `backendRefs`, set the filters on the rule: a filter on one of its `backendRefs` is refused with reason `UnsupportedValue`, and the message names the rule, the `backendRef` and the filter type. This holds for HTTPRoute and GRPCRoute.
+
+- **A Gateway over its rule limit drops whole rules, and the route status names them.** When the HTTPRoute and GRPCRoute rules of a Gateway together exceed its 100-rule limit, a rule that does not fit is dropped as a whole, together with every rule after it, and a route that still has rules in service shows `Accepted=True` and `PartiallyInvalid=True` with a message that starts `Dropped Rule(s)` and lists the dropped rule numbers.
+
+- **A route with some rules that cannot be applied stays Accepted, and its status names them.** When some rules of an HTTPRoute or GRPCRoute cannot be applied, the route stays `Accepted=True` and its status carries `PartiallyInvalid=True`, with a message that starts `Dropped Rule(s)` and lists the dropped rule numbers and the reason for each; the other rules keep serving. When none of its rules can be applied, the route shows `Accepted=False`.
+
+- **A route with several parentRefs shows each parentRef's own status.** An HTTPRoute or GRPCRoute with several `parentRefs` gets a `status.parents` entry per `parentRef`, each with its own reason: for example `NoMatchingParent` for a `sectionName` that names no listener, while the entries of its other `parentRefs` can be `Accepted`.
+
+- **A refused Service registration shows its reason on the Service.** When the LB cluster refuses to register a Service because its BackendPool or LBService name belongs to another owner, the Service gets a Warning Event, `RegistrationRefused`, carrying the LB cluster's reason (`kubectl describe service <name>`).
+
+- **The GatewayClass `SupportedVersion` condition reflects the installed Gateway API CRD version.** Versions v1.5.1 through v1.7.x are supported; a version outside that range is named in the condition (`SupportedVersion=False`, reason `UnsupportedVersion`).
+
+- **Every Gateway is reported again on the ten-minute full resync.** Besides its Services, the operator now re-sends each Gateway's configuration on the periodic full resync, so after an operator rollout the LB cluster holds the newest Gateway configuration within ten minutes even when nothing in the workload cluster changes. An unchanged Gateway is not rewritten on the LB cluster.
+
+
 ## v1.1.21 — 2026-12-02
 
 - Image: `ghcr.io/kuvik-io/kuvik-adc/kuvik-operator:1.1.21` (config `sha256:5488a0432392af8492781dbec1b1d236f8094b17f538165d4610442699be3ec7`)
