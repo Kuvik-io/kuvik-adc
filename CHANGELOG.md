@@ -1,5 +1,25 @@
 # Kuvik ADC Changelog
 
+## v1.2.0 — 2026-12-19
+
+- Image: `ghcr.io/kuvik-io/kuvik-adc/kuvik-operator:1.2.0` (config `sha256:f6b6c1d6447cd70b44c0df4116977130ad61ff01311aa363feac804899b9724e`)
+- Chart: `oci://ghcr.io/kuvik-io/kuvik-adc/charts/kuvik-operator:1.2.0`
+- Release: https://github.com/Kuvik-io/kuvik-adc/releases/tag/v1.2.0
+- LB cluster build: kuvik-lb-cluster commit `163a369638f8`
+
+#### Versioning and upgrade
+
+- **The operator now has its own version.** Earlier operator releases were numbered after the Kuvik LB release they were built with (up to `1.1.21-2`). From `1.2.0` the image and the Helm chart carry the operator's own version, which moves only when the operator changes. The Kuvik LB console names the version it expects: on **Clusters**, a cluster whose operator reports an older version shows a notice with the upgrade command for that cluster.
+
+- **Upgrade with the command the console shows, or set the image tag yourself.** `helm upgrade --reset-then-reuse-values` keeps an `image.tag` that was set at install time, so an upgrade that only changes `--version` can leave the old image running. The console's command ends with `--reset-then-reuse-values --set image.tag=1.2.0`; when you write the command by hand, add `--set image.tag=<the chart version>` the same way.
+
+#### Behaviour changes
+
+- **Services the LB cluster refuses during a full sync are reported on the Service.** When the LB cluster refuses some Services of the operator's full report (for example a name that another owner already holds), the operator logs `service registration refused` with the Service, the gRPC code and the LB cluster's message, and raises the `RegistrationRefused` Warning Event on the Service, as it already did for a refusal of a single update. The `full sync complete` log line now reads `services_reported` (formerly `services_synced`) and adds `refused`. A Kuvik LB release that does not report per-service refusals is named in that line (`note`), and its refusals stay in the LB cluster's log. Requires a Kuvik LB release that reports refusals in the full sync answer; with an older one, behaviour is unchanged.
+
+- **A refused VIP watch stream backs off instead of reconnecting at once.** The LB cluster can refuse the operator's VIP assignment stream after it opens (for example when the cluster's registration was deleted or its credential replaced). The operator then retries after 1 s, doubling to 30 s, instead of reopening the stream in a tight loop. A stream that stayed open for at least 30 s still reconnects immediately when it closes, so the normal reconnect of a long-lived stream is not delayed.
+
+
 ## v1.1.21-2 — 2026-12-03
 
 - Image: `ghcr.io/kuvik-io/kuvik-adc/kuvik-operator:1.1.21-2` (config `sha256:9d8b9b6e8c8ebf98376e7df714d7ab8ad243280ad8c41d9405c9d1e549423018`)
