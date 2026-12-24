@@ -1,5 +1,13 @@
 # Kuvik ADC Changelog
 
+## v1.2.1 — 2026-12-24
+
+- Image: `ghcr.io/kuvik-io/kuvik-adc/kuvik-operator:1.2.1` (config `sha256:626c0644cbef4156257c7f8c6e9b3eaa076f61fc2bb0a351eea945d14657ed8d`)
+- Chart: `oci://ghcr.io/kuvik-io/kuvik-adc/charts/kuvik-operator:1.2.1`
+- Release: https://github.com/Kuvik-io/kuvik-adc/releases/tag/v1.2.1
+- LB cluster build: kuvik-lb-cluster commit `e799a856f4f2`
+
+
 ## v1.2.0 — 2026-12-19
 
 - Image: `ghcr.io/kuvik-io/kuvik-adc/kuvik-operator:1.2.0` (config `sha256:f6b6c1d6447cd70b44c0df4116977130ad61ff01311aa363feac804899b9724e`)
